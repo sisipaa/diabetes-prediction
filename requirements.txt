@@ -1,0 +1,5 @@
+flask
+lightgbm
+scikit-learn
+joblib
+numpy

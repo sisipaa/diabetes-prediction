@@ -1,0 +1,5 @@
+Pregnancies,Glucose,BloodPressure,SkinThickness,Insulin,BMI,DiabetesPedigreeFunction,Age,Prediction,Probability,Hasil,Emoji
+,125.0,,,,25.0,,52.0,,0.583,Diabetes,💔🍬
+,70.0,,,,15.0,,25.0,,0.985,Tidak Diabetes,💖🍓
+,85.0,,,,22.5,,23.0,,0.986,Tidak Diabetes,💖🍓
+,170.0,,,,33.8,,52.0,,0.911,Diabetes,💔🍬

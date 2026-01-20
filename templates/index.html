@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Prediksi Diabetes 🍓</title>
+
+<style>
+body {
+    background:#ffe6f0;
+    font-family:Garamond, serif;
+    text-align:center;
+    padding:30px;
+}
+
+h1 {
+    font-family:Monaco;
+    color:#d63384;
+}
+
+.card {
+    background:#fff0f6;
+    width:380px;
+    margin:auto;
+    padding:20px;
+    border-radius:20px;
+}
+
+input {
+    width:90%;
+    padding:6px;
+    margin:4px;
+    border-radius:10px;
+    border:1px solid pink;
+}
+
+button {
+    background:#ff85c0;
+    border:none;
+    padding:8px 15px;
+    border-radius:12px;
+    color:white;
+    margin-top:10px;
+}
+
+.result {
+    margin:25px auto;
+    padding:15px;
+    width:420px;
+    border-radius:15px;
+    font-weight:bold;
+}
+
+table {
+    margin:auto;
+    margin-top:25px;
+    border-collapse:collapse;
+    font-size:13px;
+}
+
+th, td {
+    border:1px solid pink;
+    padding:6px 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🍓 Prediksi Diabetes (LightGBM) 🍓</h1>
+
+<div class="card">
+<form action="/predict" method="post">
+<input name="Pregnancies" placeholder="Pregnancies" required>
+<input name="Glucose" placeholder="Glucose" required>
+<input name="BloodPressure" placeholder="Blood Pressure" required>
+<input name="SkinThickness" placeholder="Skin Thickness" required>
+<input name="Insulin" placeholder="Insulin" required>
+<input name="BMI" placeholder="BMI" required>
+<input name="DiabetesPedigreeFunction" placeholder="DPF" required>
+<input name="Age" placeholder="Age" required>
+<button type="submit">💗 Prediksi 💗</button>
+</form>
+</div>
+
+<!-- ================= HASIL PREDIKSI ================= -->
+{% if pesan %}
+<div class="result" style="background-color: {{ warna }};">
+    <h3>{{ pesan }}</h3>
+    <p>Hasil: <b>{{ hasil }}</b> {{ emoji }}</p>
+    <p>Probabilitas: {{ prob }}</p>
+</div>
+{% endif %}
+
+<!-- ================= TABEL RIWAYAT ================= -->
+{% if tables %}
+<h3>📋 Riwayat Prediksi</h3>
+<table>
+<tr>
+    <th>No</th>
+    <th>Glucose</th>
+    <th>BMI</th>
+    <th>Age</th>
+    <th>Hasil</th>
+    <th>Prob</th>
+    <th>Aksi</th>
+</tr>
+{% for row in tables %}
+<tr>
+    <td>{{ loop.index }}</td>
+    <td>{{ row.Glucose }}</td>
+    <td>{{ row.BMI }}</td>
+    <td>{{ row.Age }}</td>
+    <td>{{ row.Hasil }} {{ row.Emoji }}</td>
+    <td>{{ row.Probability }}</td>
+    <td><a href="/delete/{{ loop.index0 }}">❌</a></td>
+</tr>
+{% endfor %}
+</table>
+{% endif %}
+
+</body>
+</html>
